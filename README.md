@@ -13,7 +13,7 @@ WireGuard 客户端，iOS 26 / SwiftUI，**液态玻璃 UI + 纯黑白配色**�
 - 真正的系统 VPN 需要 macOS + Xcode 构建 `Tunnel/PacketTunnelProvider.swift` 扩展，
   接入 WireGuardKit，并使用带 Network Extension 权限的证书签名。
 
-## 免费节点（已测速）
+## 节点选择（已测速）
 
 在 12 个地区加入了 35 个通过实测的 WireGuard 节点（含 7 条非 WARP 配置 + 3 条高速 WARP 配置）：
 
