@@ -1,0 +1,19 @@
+# Xcode
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+*.xccheckout
+
+# CocoaPods / SPM
+Pods/
+.swiftpm/
+
+# xtool build artifacts
+xtool/.build/
+xtool/.xtool-tmp/
+xtool/.sourcekit-lsp/
+xtool/xtool/
+
+# Signing
+*.mobileprovision
