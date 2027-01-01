@@ -45,7 +45,7 @@ struct RootView: View {
     private var topBar: some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
-                Text("Glass VPN")
+                Text("Global Free VPN")
                     .font(.headline.weight(.semibold))
                     .foregroundStyle(Mono.primary)
                 Text("WireGuard")

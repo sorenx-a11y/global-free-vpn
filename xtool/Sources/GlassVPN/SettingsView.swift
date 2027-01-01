@@ -118,7 +118,7 @@ struct SettingsView: View {
     private var aboutSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             sectionTitle("关于")
-            Text("Glass VPN · 液态玻璃 / 黑白")
+            Text("Global Free VPN · 液态玻璃 / 黑白")
                 .font(.footnote)
                 .foregroundStyle(Mono.secondary)
             Text("WireGuard 客户端 · v1.0")

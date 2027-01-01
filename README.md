@@ -1,4 +1,4 @@
-# 全球免费 VPN · Glass VPN (iOS)
+# Global Free VPN (iOS)
 
 WireGuard 客户端，iOS 26 / SwiftUI，**液态玻璃 UI + 纯黑白配色**。  
 由 TaVPN 1.1 APK 反编译重建：重做界面，保留原有加速渠道与配置获取协议，移除原品牌、广告与 Telegram 引流。

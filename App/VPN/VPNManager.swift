@@ -66,7 +66,7 @@ final class VPNManager {
             }
             let m = NETunnelProviderManager()
             m.protocolConfiguration = makeProtocol()
-            m.localizedDescription = "Glass VPN"
+            m.localizedDescription = "Global Free VPN"
             m.isEnabled = true
             try await m.saveToPreferences()
             try await m.loadFromPreferences()
