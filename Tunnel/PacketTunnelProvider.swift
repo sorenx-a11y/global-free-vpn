@@ -3,26 +3,29 @@ import NetworkExtension
 import os
 import WireGuardKit
 
-/// WireGuard 网络扩展隧道。接入 `WireGuardKit`（wireguard-apple）后即可编译。
+/// WireGuard 网络扩展隧道：接收主 App 传入的 .conf，交给 WireGuardAdapter 建隧道。
 class PacketTunnelProvider: NEPacketTunnelProvider {
     private let log = Logger(subsystem: "com.glassvpn.app.tunnel", category: "Tunnel")
 
     private lazy var adapter: WireGuardAdapter = {
-        WireGuardAdapter(with: self) { [weak self] level, message in
-            self?.log.log(level: level.osLogLevel, "\(message, privacy: .public)")
-        }
+        WireGuardAdapter(with: self, logHandler: { [weak self] level, message in
+            let logLevel: OSLogType = level == .error ? .error : .debug
+            self?.log.log(level: logLevel, "\(message, privacy: .public)")
+        })
     }()
 
     override func startTunnel(options: [String: NSObject]?, completionHandler: @escaping (Error?) -> Void) {
-        guard let raw = protocolConfiguration.providerConfiguration?[Constants.tunnelConfigKey] as? String,
+        guard let raw = protocolConfiguration.providerConfiguration?["wireguardConfig"] as? String,
               let wg = try? WireGuardConfig(conf: raw),
               let tunnelConfig = Self.makeTunnelConfiguration(from: wg) else {
-            log.error("无效的 WireGuard 配置")
             completionHandler(ConfigError.missingFields)
             return
         }
 
-        adapter.start(tunnelConfiguration: tunnelConfig) { error in
+        adapter.start(tunnelConfiguration: tunnelConfig) { [weak self] error in
+            if let error {
+                self?.log.error("WireGuard start failed: \(error.localizedDescription, privacy: .public)")
+            }
             completionHandler(error)
         }
     }
@@ -34,11 +37,8 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
     }
 
     override func handleAppMessage(_ messageData: Data, completionHandler: ((Data?) -> Void)?) {
-        // 预留：可用于运行时更新配置 / 查询状态
         completionHandler?(nil)
     }
-
-    // MARK: - 配置转换
 
     static func makeTunnelConfiguration(from wg: WireGuardConfig) -> TunnelConfiguration? {
         guard let privateKey = PrivateKey(base64Key: wg.privateKey),
@@ -46,44 +46,32 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
             return nil
         }
 
-        let addresses = wg.address.split(separator: ",").compactMap { IPAddressRange(String($0)) }
+        let addresses = wg.address.split(separator: ",").compactMap {
+            IPAddressRange(from: String($0).trimmingCharacters(in: .whitespaces))
+        }
         guard !addresses.isEmpty else { return nil }
 
         let dns = wg.dns.compactMap { DNSServer(from: String($0)) }
-        let allowedIPs = wg.allowedIPs.compactMap { IPAddressRange($0) }
+        let allowedIPs = wg.allowedIPs.compactMap {
+            IPAddressRange(from: $0.trimmingCharacters(in: .whitespaces))
+        }
         guard !allowedIPs.isEmpty else { return nil }
 
-        let endpoint = Endpoint(from: wg.endpoint)
+        var interface = InterfaceConfiguration(privateKey: privateKey)
+        interface.addresses = addresses
+        interface.listenPort = nil
+        interface.mtu = UInt16(wg.mtu)
+        interface.dns = dns
+        interface.dnsSearch = []
 
-        let interface = InterfaceConfiguration(
-            privateKey: privateKey,
-            addresses: addresses,
-            listenPort: nil,
-            mtu: UInt16(wg.mtu),
-            dns: dns,
-            dnsSearch: []
-        )
-
-        let peer = PeerConfiguration(
-            publicKey: publicKey,
-            preSharedKey: nil,
-            allowedIPs: allowedIPs,
-            endpoint: endpoint,
-            persistentKeepAlive: UInt16(wg.persistentKeepalive)
-        )
-
-        return TunnelConfiguration(name: "glass", interface: interface, peers: [peer])
-    }
-}
-
-private extension WireGuardLogLevel {
-    var osLogLevel: OSLogType {
-        switch self {
-        case .verbose: return .debug
-        case .debug: return .debug
-        case .info: return .info
-        case .warning: return .default
-        case .error: return .error
+        var peer = PeerConfiguration(publicKey: publicKey)
+        if let psk = wg.presharedKey, !psk.isEmpty {
+            peer.preSharedKey = PreSharedKey(base64Key: psk)
         }
+        peer.allowedIPs = allowedIPs
+        peer.endpoint = Endpoint(from: wg.endpoint)
+        peer.persistentKeepAlive = UInt16(wg.persistentKeepalive)
+
+        return TunnelConfiguration(name: "Global Free VPN", interface: interface, peers: [peer])
     }
 }

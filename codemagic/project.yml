@@ -4,11 +4,15 @@ options:
   deploymentTarget:
     iOS: "26.0"
   createIntermediateGroups: true
+packages:
+  WireGuardKit:
+    path: ../wireguard-apple
 schemes:
   GlassVPN:
     build:
       targets:
         GlassVPN: all
+        GlassVPNTunnel: all
     run:
       config: Release
     archive:
@@ -24,12 +28,35 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.glassvpn.app
         INFOPLIST_FILE: Info.plist
+        CODE_SIGN_ENTITLEMENTS: GlassVPN.entitlements
         GENERATE_INFOPLIST_FILE: NO
         SWIFT_VERSION: "5.0"
         IPHONEOS_DEPLOYMENT_TARGET: "26.0"
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        CODE_SIGN_STYLE: Manual
-        CODE_SIGNING_ALLOWED: NO
-        CODE_SIGNING_REQUIRED: NO
-        DEVELOPMENT_TEAM: ""
+        CODE_SIGN_STYLE: Automatic
+    dependencies:
+      - target: GlassVPNTunnel
+        embed: true
+
+  GlassVPNTunnel:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ../Tunnel/PacketTunnelProvider.swift
+      - path: ../xtool/Sources/GlassVPN/WireGuardConfig.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.glassvpn.app.tunnel
+        INFOPLIST_FILE: ../Tunnel/Info.plist
+        CODE_SIGN_ENTITLEMENTS: ../Tunnel/Tunnel.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_VERSION: "5.0"
+        IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES
+        LIBRARY_SEARCH_PATHS: "$(inherited) $(PROJECT_DIR)/wireguard-libs"
+        CODE_SIGN_STYLE: Automatic
+    dependencies:
+      - package: WireGuardKit
+        product: WireGuardKit

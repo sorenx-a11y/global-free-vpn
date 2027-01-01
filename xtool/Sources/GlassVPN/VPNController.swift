@@ -1,12 +1,9 @@
 import Foundation
 import Combine
+import NetworkExtension
 
-/// VPN 客户端状态机：拉取/导入 WireGuard 配置、切换区域、测延迟、驱动连接状态。
-///
-/// 注意：xtool 只能编译单 target 的 App，无法附带 NetworkExtension 隧道扩展，
-/// 因此这里「连接」完成的是：拉取真实配置 → 校验 → 测延迟 → 进入已连接态。
-/// 真正的系统级流量接管需要隧道扩展 + Apple 签名（见仓库 Tunnel/ 目录），
-/// 在 macOS 上用 Xcode 构建即可。
+/// VPN 客户端状态机：解析/拉取 WireGuard 配置，并通过 NETunnelProviderManager
+/// 启动 PacketTunnel 扩展（com.glassvpn.app.tunnel）。
 @MainActor
 final class VPNController: ObservableObject {
     @Published var state: VPNState = .disconnected
@@ -17,6 +14,11 @@ final class VPNController: ObservableObject {
     @Published var manualConfigText: String
 
     private let defaults = UserDefaults.standard
+    private var tunnelManager: NETunnelProviderManager?
+    private var statusObserver: NSObjectProtocol?
+
+    private static let providerBundleIdentifier = "com.glassvpn.app.tunnel"
+    private static let tunnelConfigKey = "wireguardConfig"
 
     var selectedRegion: ServerRegion {
         regions.first(where: { $0.id == selectedRegionID }) ?? regions[0]
@@ -33,6 +35,74 @@ final class VPNController: ObservableObject {
             ServerRegion(id: "de", name: "德国", flag: "🇩🇪", host: defaults.string(forKey: "host_de") ?? "178.18.158.221"),
             ServerRegion(id: "hk", name: "香港", flag: "🇭🇰", host: defaults.string(forKey: "host_hk") ?? "5.181.4.160"),
         ] + FreeNodes.all
+
+        observeTunnelStatus()
+        Task { await reloadTunnelManager() }
+    }
+
+    deinit {
+        if let statusObserver {
+            NotificationCenter.default.removeObserver(statusObserver)
+        }
+    }
+
+    // MARK: - VPN 配置管理
+
+    private func observeTunnelStatus() {
+        statusObserver = NotificationCenter.default.addObserver(
+            forName: .NEVPNStatusDidChange,
+            object: nil,
+            queue: .main
+        ) { [weak self] note in
+            guard let connection = note.object as? NEVPNConnection else { return }
+            Task { @MainActor [weak self] in
+                self?.mapStatus(connection.status)
+            }
+        }
+    }
+
+    private func reloadTunnelManager() async {
+        do {
+            let managers = try await NETunnelProviderManager.loadAllFromPreferences()
+            guard let manager = managers.first(where: isOurManager) else { return }
+            tunnelManager = manager
+            mapStatus(manager.connection.status)
+        } catch {
+            // 尚未配置或未授权时先忽略，点击连接时再报错
+        }
+    }
+
+    private func loadTunnelManagerForConnect() async throws -> NETunnelProviderManager {
+        if let tunnelManager { return tunnelManager }
+
+        let managers = try await NETunnelProviderManager.loadAllFromPreferences()
+        if let existing = managers.first(where: isOurManager) {
+            tunnelManager = existing
+            return existing
+        }
+
+        let manager = NETunnelProviderManager()
+        tunnelManager = manager
+        return manager
+    }
+
+    private func isOurManager(_ manager: NETunnelProviderManager) -> Bool {
+        (manager.protocolConfiguration as? NETunnelProviderProtocol)?.providerBundleIdentifier == Self.providerBundleIdentifier
+    }
+
+    private func mapStatus(_ status: NEVPNStatus) {
+        switch status {
+        case .connected:
+            state = .connected
+        case .connecting, .reasserting:
+            state = .connecting
+        case .disconnecting:
+            state = .disconnecting
+        case .disconnected, .invalid:
+            state = .disconnected
+        @unknown default:
+            state = .disconnected
+        }
     }
 
     // MARK: - 连接 / 断开
@@ -56,34 +126,52 @@ final class VPNController: ObservableObject {
     }
 
     func disconnect() {
-        state = .disconnecting
-        Task {
-            try? await Task.sleep(nanoseconds: 350_000_000)
+        guard let connection = tunnelManager?.connection else {
             state = .disconnected
+            return
         }
+        state = .disconnecting
+        connection.stopVPNTunnel()
     }
 
     private func performConnect() async {
         do {
-            let config: WireGuardConfig
-            if let staticConfig = selectedRegion.staticConfig {
-                config = staticConfig
-            } else if hasManualConfig {
-                config = try WireGuardConfig(conf: manualConfigText)
-            } else {
-                config = try await ConfigService().fetchConfig(server: selectedRegion.host)
-            }
+            let config = try await resolveConfig()
             currentConfig = config
-
-            // 模拟握手耗时
-            try await Task.sleep(nanoseconds: 800_000_000)
-            state = .connected
-
-            let host = config.endpointHost.isEmpty ? selectedRegion.host : config.endpointHost
-            latency = await PingService.latency(toHost: host, port: 80)
+            try await startTunnel(with: config)
         } catch {
             state = .failed(friendlyMessage(error))
         }
+    }
+
+    private func resolveConfig() async throws -> WireGuardConfig {
+        if let staticConfig = selectedRegion.staticConfig {
+            return staticConfig
+        }
+        if hasManualConfig {
+            return try WireGuardConfig(conf: manualConfigText)
+        }
+        return try await ConfigService().fetchConfig(server: selectedRegion.host)
+    }
+
+    private func startTunnel(with config: WireGuardConfig) async throws {
+        let manager = try await loadTunnelManagerForConnect()
+        let proto = (manager.protocolConfiguration as? NETunnelProviderProtocol) ?? NETunnelProviderProtocol()
+
+        proto.providerBundleIdentifier = Self.providerBundleIdentifier
+        proto.serverAddress = config.endpointHost.isEmpty ? selectedRegion.host : config.endpointHost
+        proto.providerConfiguration = [Self.tunnelConfigKey: config.confText]
+
+        manager.protocolConfiguration = proto
+        manager.localizedDescription = "Global Free VPN"
+        manager.isEnabled = true
+
+        try await manager.saveToPreferences()
+        try await manager.loadFromPreferences()
+        tunnelManager = manager
+
+        try manager.connection.startVPNTunnel()
+        state = .connecting
     }
 
     private func friendlyMessage(_ error: Error) -> String {
@@ -96,21 +184,33 @@ final class VPNController: ObservableObject {
             default: return "连接服务器失败"
             }
         }
-        return error.localizedDescription
+        if let configError = error as? ConfigError {
+            return configError.localizedDescription
+        }
+        let message = error.localizedDescription
+        return message.isEmpty ? "VPN 启动失败" : message
     }
 
     // MARK: - 区域 / 配置
 
     func switchRegion(to id: String) {
         guard id != selectedRegionID else { return }
-        let wasConnected = state == .connected || state == .connecting
+        let wasActive = state == .connected || state == .connecting || state == .disconnecting
+
         selectedRegionID = id
         defaults.set(id, forKey: "selectedRegionID")
         latency = nil
         currentConfig = nil
-        if wasConnected {
+
+        if wasActive {
+            tunnelManager?.connection.stopVPNTunnel()
             state = .disconnected
-            connect()
+            Task {
+                try? await Task.sleep(nanoseconds: 500_000_000)
+                if self.selectedRegionID == id, self.state == .disconnected {
+                    self.connect()
+                }
+            }
         }
     }
 

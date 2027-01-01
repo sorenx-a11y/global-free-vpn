@@ -1,6 +1,6 @@
 workflows:
   ios-unsigned-build:
-    name: GlassVPN iOS unsigned build
+    name: GlassVPN iOS build (PacketTunnel extension)
     instance_type: mac_mini_m2
     max_build_duration: 60
     environment:
@@ -9,16 +9,38 @@ workflows:
       - name: Install XcodeGen
         script: |
           command -v xcodegen >/dev/null 2>&1 || brew install xcodegen
+      - name: Clone WireGuardKit
+        script: |
+          cd "$CM_BUILD_DIR"
+          if [ ! -d wireguard-apple ]; then
+            git clone --depth 1 https://github.com/WireGuard/wireguard-apple.git wireguard-apple
+          fi
+      - name: Build WireGuard Go bridge
+        script: |
+          command -v go >/dev/null 2>&1 || brew install go
+          cd "$CM_BUILD_DIR/wireguard-apple/Sources/WireGuardKitGo"
+          mkdir -p "$CM_BUILD_DIR/codemagic/wireguard-libs"
+          make PLATFORM_NAME=iphoneos \
+            SDKROOT="$(xcrun --sdk iphoneos --show-sdk-path)" \
+            ARCHS=arm64 \
+            CONFIGURATION_BUILD_DIR="$CM_BUILD_DIR/codemagic/wireguard-libs" \
+            build
       - name: Generate Xcode project
         script: |
           cd codemagic
           xcodegen generate
-      - name: Build unsigned IPA
+      - name: Build IPA
         script: |
           cd codemagic
-          xcodebuild -project GlassVPN.xcodeproj -scheme GlassVPN -configuration Release \
-            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" build
+          if [ -n "${APPLE_TEAM_ID:-}" ]; then
+            xcodebuild -project GlassVPN.xcodeproj -scheme GlassVPN -configuration Release \
+              -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+              DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Automatic -allowProvisioningUpdates build
+          else
+            xcodebuild -project GlassVPN.xcodeproj -scheme GlassVPN -configuration Release \
+              -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+              CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" build
+          fi
           APP_PATH="build/Build/Products/Release-iphoneos/GlassVPN.app"
           rm -rf ../Payload
           mkdir -p ../Payload
