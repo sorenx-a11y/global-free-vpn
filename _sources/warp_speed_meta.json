@@ -1,0 +1,386 @@
+[
+ {
+  "idx": "000",
+  "cand": 0,
+  "host": "8.6.112.219",
+  "port": 908,
+  "src": "NiREvil_vless__v2rayng-wg.txt",
+  "label": "NiREvil-1"
+ },
+ {
+  "idx": "001",
+  "cand": 21,
+  "host": "188.114.96.128",
+  "port": 3476,
+  "src": "NiREvil_vless__v2rayng-wg.txt",
+  "label": "NiREvil-22"
+ },
+ {
+  "idx": "002",
+  "cand": 39,
+  "host": "8.6.112.22",
+  "port": 1002,
+  "src": "NiREvil_vless__v2rayng-wg.txt",
+  "label": "NiREvil-40"
+ },
+ {
+  "idx": "003",
+  "cand": 53,
+  "host": "162.159.192.99",
+  "port": 1070,
+  "src": "lowercase78__subscribe.txt",
+  "label": "CPTR 2024-07-04 18:04"
+ },
+ {
+  "idx": "004",
+  "cand": 65,
+  "host": "162.159.195.8",
+  "port": 8854,
+  "src": "ndsphonemy__wg.txt",
+  "label": "100"
+ },
+ {
+  "idx": "005",
+  "cand": 78,
+  "host": "188.114.97.211",
+  "port": 880,
+  "src": "ndsphonemy__wg.txt",
+  "label": "@V2rayNG3"
+ },
+ {
+  "idx": "006",
+  "cand": 93,
+  "host": "162.159.192.18",
+  "port": 7281,
+  "src": "ndsphonemy__wg.txt",
+  "label": "@napoliii1994"
+ },
+ {
+  "idx": "007",
+  "cand": 109,
+  "host": "162.159.192.20",
+  "port": 1002,
+  "src": "ndsphonemy__wg.txt",
+  "label": "@V2RAYVlP"
+ },
+ {
+  "idx": "008",
+  "cand": 120,
+  "host": "188.114.96.83",
+  "port": 968,
+  "src": "ndsphonemy__wg.txt",
+  "label": "Tel»pishiserver/چنلتلگرام🟢"
+ },
+ {
+  "idx": "009",
+  "cand": 138,
+  "host": "188.114.96.61",
+  "port": 928,
+  "src": "tahmaseb73__WireGuard.txt",
+  "label": "Anon7"
+ },
+ {
+  "idx": "010",
+  "cand": 150,
+  "host": "188.114.98.228",
+  "port": 2506,
+  "src": "tahmaseb73__WireGuard.txt",
+  "label": "⚡Telegram"
+ },
+ {
+  "idx": "011",
+  "cand": 165,
+  "host": "engage.cloudflareclient.com",
+  "port": 2408,
+  "src": "tahmaseb73__WireGuard.txt",
+  "label": "Peyman_wire-g@WireVpnGuard"
+ },
+ {
+  "idx": "012",
+  "cand": 178,
+  "host": "162.159.195.24",
+  "port": 8886,
+  "src": "tahmaseb73__WireGuard.txt",
+  "label": "Rayan"
+ },
+ {
+  "idx": "013",
+  "cand": 192,
+  "host": "188.114.96.60",
+  "port": 1018,
+  "src": "tahmaseb73__WireGuard.txt",
+  "label": "Anon10"
+ },
+ {
+  "idx": "014",
+  "cand": 205,
+  "host": "8.6.112.75",
+  "port": 4500,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11008"
+ },
+ {
+  "idx": "015",
+  "cand": 230,
+  "host": "162.159.192.4",
+  "port": 2408,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11035"
+ },
+ {
+  "idx": "016",
+  "cand": 244,
+  "host": "188.114.96.12",
+  "port": 945,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11049"
+ },
+ {
+  "idx": "017",
+  "cand": 260,
+  "host": "162.159.195.51",
+  "port": 854,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11065"
+ },
+ {
+  "idx": "018",
+  "cand": 273,
+  "host": "188.114.97.48",
+  "port": 1180,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11078"
+ },
+ {
+  "idx": "019",
+  "cand": 286,
+  "host": "162.159.195.55",
+  "port": 5956,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11091"
+ },
+ {
+  "idx": "020",
+  "cand": 303,
+  "host": "8.6.112.155",
+  "port": 1843,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11109"
+ },
+ {
+  "idx": "021",
+  "cand": 318,
+  "host": "162.159.192.5",
+  "port": 2408,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11125"
+ },
+ {
+  "idx": "022",
+  "cand": 330,
+  "host": "8.6.112.155",
+  "port": 5279,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11137"
+ },
+ {
+  "idx": "023",
+  "cand": 344,
+  "host": "162.159.195.11",
+  "port": 908,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11151"
+ },
+ {
+  "idx": "024",
+  "cand": 359,
+  "host": "162.159.195.11",
+  "port": 942,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11166"
+ },
+ {
+  "idx": "025",
+  "cand": 381,
+  "host": "8.6.112.80",
+  "port": 891,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11188"
+ },
+ {
+  "idx": "026",
+  "cand": 396,
+  "host": "8.6.112.38",
+  "port": 891,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11203"
+ },
+ {
+  "idx": "027",
+  "cand": 414,
+  "host": "8.6.112.183",
+  "port": 4500,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11221"
+ },
+ {
+  "idx": "028",
+  "cand": 425,
+  "host": "8.6.112.248",
+  "port": 891,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11232"
+ },
+ {
+  "idx": "029",
+  "cand": 449,
+  "host": "8.6.112.59",
+  "port": 864,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11256"
+ },
+ {
+  "idx": "030",
+  "cand": 460,
+  "host": "188.114.96.42",
+  "port": 2371,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11267"
+ },
+ {
+  "idx": "031",
+  "cand": 474,
+  "host": "162.159.195.121",
+  "port": 1180,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11281"
+ },
+ {
+  "idx": "032",
+  "cand": 487,
+  "host": "162.159.195.5",
+  "port": 4500,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11294"
+ },
+ {
+  "idx": "033",
+  "cand": 504,
+  "host": "162.159.192.12",
+  "port": 942,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11311"
+ },
+ {
+  "idx": "034",
+  "cand": 522,
+  "host": "162.159.192.16",
+  "port": 942,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11329"
+ },
+ {
+  "idx": "035",
+  "cand": 535,
+  "host": "162.159.195.9",
+  "port": 2408,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11345"
+ },
+ {
+  "idx": "036",
+  "cand": 551,
+  "host": "188.114.96.171",
+  "port": 942,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11374"
+ },
+ {
+  "idx": "037",
+  "cand": 567,
+  "host": "8.6.112.88",
+  "port": 1074,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11390"
+ },
+ {
+  "idx": "038",
+  "cand": 582,
+  "host": "188.114.96.106",
+  "port": 903,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11405"
+ },
+ {
+  "idx": "039",
+  "cand": 608,
+  "host": "162.159.192.6",
+  "port": 2408,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11433"
+ },
+ {
+  "idx": "040",
+  "cand": 626,
+  "host": "188.114.97.26",
+  "port": 7103,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11451"
+ },
+ {
+  "idx": "041",
+  "cand": 645,
+  "host": "188.114.97.244",
+  "port": 1018,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11470"
+ },
+ {
+  "idx": "042",
+  "cand": 665,
+  "host": "8.6.112.179",
+  "port": 1074,
+  "src": "more_0.txt",
+  "label": "Rose | WIREGUARD | 11490"
+ },
+ {
+  "idx": "043",
+  "cand": 777,
+  "host": "188.114.97.208",
+  "port": 4500,
+  "src": "more_2.txt",
+  "label": "🇨🇦 @HamyarVpnProxy"
+ },
+ {
+  "idx": "044",
+  "cand": 796,
+  "host": "188.114.97.1",
+  "port": 864,
+  "src": "more_5.txt",
+  "label": "REvil11"
+ },
+ {
+  "idx": "045",
+  "cand": 817,
+  "host": "8.6.112.64",
+  "port": 878,
+  "src": "more_5.txt",
+  "label": "REvil32"
+ },
+ {
+  "idx": "046",
+  "cand": 844,
+  "host": "162.159.195.249",
+  "port": 5279,
+  "src": "more_5.txt",
+  "label": "tkamirparsa"
+ },
+ {
+  "idx": "047",
+  "cand": 868,
+  "host": "162.159.192.83",
+  "port": 987,
+  "src": "more_10.txt",
+  "label": "CN-01"
+ }
+]

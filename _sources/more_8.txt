@@ -1,0 +1,3547 @@
+{
+    "mixed-port": 7890,
+    "ipv6": true,
+    "allow-lan": true,
+    "mode": "rule",
+    "log-level": "warning",
+    "disable-keep-alive": false,
+    "keep-alive-idle": 10,
+    "keep-alive-interval": 15,
+    "unified-delay": false,
+    "geo-auto-update": true,
+    "geo-update-interval": 168,
+    "external-controller": "127.0.0.1:9090",
+    "external-ui-url": "https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-pages.zip",
+    "external-ui": "ui",
+    "external-controller-cors": {
+        "allow-origins": [
+            "*"
+        ],
+        "allow-private-network": true
+    },
+    "profile": {
+        "store-selected": true,
+        "store-fake-ip": true
+    },
+    "dns": {
+        "enable": true,
+        "listen": "0.0.0.0:1053",
+        "ipv6": false,
+        "respect-rules": true,
+        "use-system-hosts": false,
+        "nameserver": [
+            "1.1.1.1#\u2705 Selector",
+            "1.0.0.1#\u2705 Selector"
+        ],
+        "proxy-server-nameserver": [
+            "8.8.8.8#DIRECT"
+        ],
+        "nameserver-policy": {
+            "raw.githubusercontent.com": "8.8.8.8#DIRECT",
+            "time.apple.com": "8.8.8.8#DIRECT"
+        }
+    },
+    "tun": {
+        "enable": true,
+        "stack": "mixed",
+        "auto-route": true,
+        "strict-route": true,
+        "auto-detect-interface": true,
+        "dns-hijack": [
+            "any:53",
+            "tcp://any:53"
+        ],
+        "mtu": 9000
+    },
+    "sniffer": {
+        "enable": true,
+        "force-dns-mapping": true,
+        "parse-pure-ip": true,
+        "override-destination": false,
+        "sniff": {
+            "HTTP": {
+                "ports": [
+                    80,
+                    8080,
+                    8880,
+                    2052,
+                    2082,
+                    2086,
+                    2095
+                ]
+            },
+            "TLS": {
+                "ports": [
+                    443,
+                    8443,
+                    2053,
+                    2083,
+                    2087,
+                    2096
+                ]
+            }
+        }
+    },
+    "proxies": [
+        {
+            "name": "1 AU Adelaide",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "103.108.92.84",
+            "port": 443,
+            "public-key": "Sb5VSMZhhqSo5absckjzPn9HWhT7UrKk1AQv0me0zhI=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "2 AU Adelaide",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "116.90.72.244",
+            "port": 443,
+            "public-key": "tEh6Z8bnFmQU2KWHWYOS7yuDFZgwn3LGOZAdR1hN8kU=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "3 FR None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "185.107.81.131",
+            "port": 443,
+            "public-key": "cwzVI0WaEnJHhkSzrRdStijZSjVL/fd/jWNxShL0fTo=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "4 NL Amsterdam",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "185.253.96.4",
+            "port": 443,
+            "public-key": "c9QHUQhVUNIYqcp5HQ4gwoSoKzAgK8uSsoiJUrlriDA=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "5 NL Amsterdam",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "72.11.157.68",
+            "port": 443,
+            "public-key": "EN0anJ12SaB6+aNVh1iRNQ9wEqMlwXTDv4OzAGhm1zw=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "6 NL Amsterdam",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "84.17.46.3",
+            "port": 443,
+            "public-key": "pLzFr9exM2Z5oXw0iuKnXIJZxa4I0UEmyFC85sHtDwk=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "7 IL None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "185.191.205.140",
+            "port": 443,
+            "public-key": "2tyuu2HcOljr/wndoswy2Vk9gqXgjaP/IRg3vXoqFig=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "8 GR Athens",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "195.146.4.189",
+            "port": 443,
+            "public-key": "7fY/cxF/ikCcnTyL9JgNuc3pis+YIjPBKB2TRVbzmwA=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "11 US Atlanta",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "104.223.92.164",
+            "port": 443,
+            "public-key": "D2Tx/zEgTy2uoH2HLp5EBIFyLkHGEhkhLMYYedpcUFw=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "12 US Marietta",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "206.217.143.132",
+            "port": 443,
+            "public-key": "v8yTgxOMZjdZkCUoBVMUOiDBYgaNzQ9OfXc+uz2GUDc=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "13 NZ Auckland",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "103.108.94.164",
+            "port": 443,
+            "public-key": "el0He87GLmmywBmn7ErEiuKd5Bjc6Q4zWciL86rYcxw=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "14 HK None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "103.62.49.114",
+            "port": 443,
+            "public-key": "LxvdxRlnn73teVay3m0wY8tP1131yCbfnCAftD+p7VE=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "15 AZ Baku",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "62.212.239.60",
+            "port": 443,
+            "public-key": "3UBRUZsTinXo+7RNpduBmxObJkeeSvQjb7sX1ydvvSw=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "16 TH None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "202.129.16.149",
+            "port": 443,
+            "public-key": "DUUQLXeyl2nC4PCBQ07YsQOStFzr3P2BooWkNu318SA=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "18 ES Barcelona",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "37.120.142.228",
+            "port": 443,
+            "public-key": "IdglMouv0zOaeA+oNqoN5Gk2I8h4zWlmRxH5qwDFBUI=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "19 RS Belgrade",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "146.70.54.116",
+            "port": 443,
+            "public-key": "SZAf6bGig5dmm+dihnqRQMOEr27FK9NG8Vklmj3IQ0o=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "20 US Bend",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "104.255.169.111",
+            "port": 443,
+            "public-key": "oIt9F8IfWqCvSQACrDcmfLPFrhn+RtG+Mr9/sd4VSSU=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "23 US Boston",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "199.217.104.228",
+            "port": 443,
+            "public-key": "5yBJlSpfxd8Hq4+X4ZD60MYc6tosaMh5inQwA18XCCk=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "24 SK Bratislava",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "185.245.85.100",
+            "port": 443,
+            "public-key": "87RdB427Hxehe3ePG8mSpPBsdwGgKWwAkEtbleThckw=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "25 AU Brisbane",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "103.62.50.132",
+            "port": 443,
+            "public-key": "KvFr7Te5+RaFATDKJzrNXKf44ws8J6E9WbNVsMPvY1I=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "26 AU Brisbane",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "103.108.95.228",
+            "port": 443,
+            "public-key": "iY4MhQqQTP4uT7U4w9DfUEVxi5I3HJvjZcIL2dwmtTw=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "27 BE Brussels",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "194.187.251.148",
+            "port": 443,
+            "public-key": "TA+nBx5qMBdyIiug4SHgbw30/GXrRZ2aUAH7MQHJwzc=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "28 RO Bucharest",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "146.70.97.180",
+            "port": 443,
+            "public-key": "eIYiubmBdTz6WEopGNvlou37zzJ4/wD0LgsQudpiAgA=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "29 HU Budapest",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "185.252.223.228",
+            "port": 443,
+            "public-key": "ENe619amvJuPmyAtuLnGziKl1Yr1n3SoXgHrmosbRhk=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "30 AR Avellaneda",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "190.103.176.148",
+            "port": 443,
+            "public-key": "2+O8VAshLkyWM1b6Ye2Cuoa3R/guKZgQ+YLoCsseWCU=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "31 US Buffalo",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "198.12.64.36",
+            "port": 443,
+            "public-key": "z77o+FZ5AcTxTvkNyjLv69ZqaQtzFoS6UdtTK1eyoE8=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "32 TR None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "89.252.132.20",
+            "port": 443,
+            "public-key": "ST6xQmd7dcCl8HuR7jBRpAEyc2IOgpVE605uPTIycQg=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "33 AU Canberra",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "116.206.229.132",
+            "port": 443,
+            "public-key": "MhJ+u6X13d3beo3DMIANYDsvnZjIqYEpQDGlMUS5fis=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "34 US Charlotte",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "192.158.226.16",
+            "port": 443,
+            "public-key": "FUPy5mxwpV0z7j5d1Pqb37wHcyuqcCKSRDTBu/8kezc=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "35 US Chicago",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "208.77.22.101",
+            "port": 443,
+            "public-key": "6O1bKP+apj/JT/aV++aODc1+EHlPO+c0xGyfKXE+k14=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "36 US Elk Grove Village",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "107.150.29.132",
+            "port": 443,
+            "public-key": "qt+nrPNqLaB7dNOKD3JWvkG4JbgZgKfHZv7t0818LTg=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "37 US Lombard",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "23.83.91.171",
+            "port": 443,
+            "public-key": "5LYbbr320XMoXPrLsZex+2cDAMUOnzX5Htpcgb4Uc1c=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "39 US Cleveland",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "38.101.74.20",
+            "port": 443,
+            "public-key": "Ptieqs4YovU0Jxgu9d7rSTapQPp7G+8GYWiwaf8jPlA=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "40 DK Copenhagen",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "185.206.224.36",
+            "port": 443,
+            "public-key": "QgQ3dPssF5IGZczLNP1KKbkohpIu/GCYBdi6ecuoqwU=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "41 US Dallas",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "172.241.26.79",
+            "port": 443,
+            "public-key": "OhfZprfgCdrELOzmZyXaVa35AssZyYkzNiAeulqIXis=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "42 US Dallas",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "23.95.42.212",
+            "port": 443,
+            "public-key": "47tLjymDPpTIBerb+wn02/XNFABF4YDAGwOnijSoZmQ=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "43 US Dallas",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "192.161.189.132",
+            "port": 443,
+            "public-key": "pASG4FD9LwOfJukT/wYbUF10gD6v8DVuv5hrNbiOnHQ=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "44 US Denver",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "198.54.128.117",
+            "port": 443,
+            "public-key": "c31sdkhmVsucRVa6nSNNSiZ2UHHLdUhq5gvfdJxSnFw=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "45 US Denver",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "174.128.251.148",
+            "port": 443,
+            "public-key": "xS6I4AqciTxU4Aox8HiudDs44kpHEuWe+BDc6ifO610=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "46 US None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "104.244.210.244",
+            "port": 443,
+            "public-key": "IMHoX/bhNghQVQB0pYKi14pwJhkOcLevpiMa7Khaz2I=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "47 AE Dubai",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "45.9.249.44",
+            "port": 443,
+            "public-key": "TKpGTxyjCr7+CiVhaYulaLZ7pnXEsg4135ZIlz99qwc=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "48 IE Dublin",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "23.92.127.36",
+            "port": 443,
+            "public-key": "VgzE+XeQUxX54wMZdhRBU4Qxqba95iVpXi197ZbBBgA=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "49 IE None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "185.104.217.68",
+            "port": 443,
+            "public-key": "7V00BhJ4cAxsJmU8mEXbdUU5wljw67fGKs1oDhUYtl8=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "50 GB Edinburgh",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "193.36.118.228",
+            "port": 443,
+            "public-key": "bGn6yuCFQWWF8+ZMGlJ0M6+IJRlkLXn0/UI/mvIyYwQ=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "51 DE Frankfurt am Main",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "217.138.194.116",
+            "port": 443,
+            "public-key": "e1kA4Tn1REdBHHo3BZsApwhCybD+VpGQ9FoUxUq4mzY=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "52 GB None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "195.181.170.67",
+            "port": 443,
+            "public-key": "QgKUjSTh1LGfLqcM1UAzIjTIviacHG+auN3PEXRhZkM=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "54 CA Halifax",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "23.191.80.4",
+            "port": 443,
+            "public-key": "w262TI0UyIg9pFunMiekVURYUuT/z4qXRor2Z7VcOn4=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "55 VN None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "103.9.79.220",
+            "port": 443,
+            "public-key": "SxBT11IISNRou7thGo5A1QtaMjfzPIzZXDxdYEbDxhE=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "56 FI Helsinki",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "196.244.192.52",
+            "port": 443,
+            "public-key": "2LiGGjfWP64d7uVNpgV8n/lIg2iM62iz8ZXRHFd1Qw0=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "57 FI Helsinki",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "194.34.133.83",
+            "port": 443,
+            "public-key": "Z3Nfo50Hl0+A96/RXWGV2HPl5rJGsk2unuD1accZPWQ=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "58 HK Hong Kong",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "84.17.57.115",
+            "port": 443,
+            "public-key": "zi62xnrtbvAbaavB8MLoTF36BX/stxjfnGJ6mIsZYzg=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "59 HK None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "27.122.12.4",
+            "port": 443,
+            "public-key": "wfSHdnVIT/SlLwKCz+QWTs0ZIPRtYd2NKpMXDPe7sWk=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "60 TR None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "178.211.33.244",
+            "port": 443,
+            "public-key": "PERLcFu5JMk3Cdt4sb45epMLasXqa0+PqRseBKMYMEc=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "61 TR None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "89.252.132.36",
+            "port": 443,
+            "public-key": "jJUwb5Ekpn3w4fqZiCjO6GDRQ882AeiLjvDx5tYOfTw=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "62 ID None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "103.55.39.188",
+            "port": 443,
+            "public-key": "wYAVV6Ngtcnm1DqQptFCi69gcS1v2mvpM27iRb+XWko=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "63 ID Palembang",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "202.74.239.92",
+            "port": 443,
+            "public-key": "g4dIl4jA8VB8aUNWW3EgABrge+TnaAwHxM7flakbZH8=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "64 ZA None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "197.242.159.229",
+            "port": 443,
+            "public-key": "Nh5LEJT44xbuvTQnv3OZ0bXi09BFXV4SBB1XVMI12Ec=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "65 ZA None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "165.73.248.92",
+            "port": 443,
+            "public-key": "stPvzj5yM1z5Qg9H3gMvAKNPJLU0X3SeUSJPg3wqDR8=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "66 ZA None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "169.255.58.178",
+            "port": 443,
+            "public-key": "pS/8DkpghU/W12/7xxO/+NMHG0zR0M3nMzeFGLui2Xs=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "68 MY Cyberjaya",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "202.176.4.166",
+            "port": 443,
+            "public-key": "7r3RICLhFxj54Udb9heUGeBoI814UAuaUJwc65IbMnw=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "69 UA Kyiv",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "37.19.218.3",
+            "port": 443,
+            "public-key": "xd+b0SNB38ILyN8mfY3d7w7zLggbq4CkkxqPavP2OUk=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "70 US Las Vegas",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "82.102.31.36",
+            "port": 443,
+            "public-key": "XF69enunWI6bbHHwgRbE/jAvuM6plb4kyGcObYKvLVc=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "71 PE Lima",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "190.120.229.140",
+            "port": 443,
+            "public-key": "ZrLVHs2FNXanFBtymCd64gZNNixH7k2K5F9+O+xpt0o=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "72 PT None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "94.46.13.216",
+            "port": 443,
+            "public-key": "olUvyUS7X592mAkw3tV1g4drB4XyNl7422F5zo6pd0o=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "73 GB Canary Wharf",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "89.238.150.230",
+            "port": 443,
+            "public-key": "yrmgyxaJAxTEth7Gc8lXOQVHn9Gn/fzd4cLE+0WZjFI=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "74 GB London",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "212.102.63.94",
+            "port": 443,
+            "public-key": "895TAMNSeQymq8Qr6dxHh9FdRfNweZt5GdDDMB0s5XE=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "75 US Los Angeles",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "192.3.20.52",
+            "port": 443,
+            "public-key": "EOprktmhNg2NV9HqyHTs+uLNnTwpVnXe1/wBIFesQTE=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "76 US Los Angeles",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "217.138.217.212",
+            "port": 443,
+            "public-key": "fvmyuUJF8JvjzIts5bROwwZQ0zkSB7lk/q8E4G3+F20=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "77 US Los Angeles",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "172.241.214.203",
+            "port": 443,
+            "public-key": "sgBIEKuocQBegrbXRmTVl6QvbhdXj2MQlIrhfEMf3RQ=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "78 US Los Angeles",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "89.187.187.99",
+            "port": 443,
+            "public-key": "7CGKj3gnMrJ73Q3TX/YPtk94ZqX+H3kfBbMwfhze/Hg=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "79 US Los Angeles",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "104.129.3.68",
+            "port": 443,
+            "public-key": "99Kk/D1AJ2R1Tjtcvv2JaiKrBU0Jp2z9543lX1bSfUE=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "80 LU Luxembourg",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "185.221.132.228",
+            "port": 443,
+            "public-key": "BzMLell5uUM/d9aNGaGMog+GFH36s4dFO0WuQ6/VxCg=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "81 ES Madrid",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "89.238.178.44",
+            "port": 443,
+            "public-key": "3AuxTNwzilEtwUvEd71zqbjjBuGD/XcnOEPnVLn2gWQ=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "82 GB None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "89.238.135.134",
+            "port": 443,
+            "public-key": "oeqDhAeoxw1g/6cKq/fo4ubgssbwhO3K2Nkmn6JVhg8=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "83 PH Manila",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "141.98.215.212",
+            "port": 443,
+            "public-key": "J2Cy7FP1gYxd3TDaw4xialgPusIxQUfXUYWzqhv/KWI=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "84 AU None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "116.206.228.180",
+            "port": 443,
+            "public-key": "r5BDU0T+VGZU6I+zuF3vlGrdORtgNvLhY08gQxrFRCw=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "85 AU Melbourne",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "45.121.209.161",
+            "port": 443,
+            "public-key": "sDDXsvjyVqpB8fecUsjX0/Y8YdZye+oiV1Dy9BfUkwE=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "86 MX None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "190.103.179.218",
+            "port": 443,
+            "public-key": "7ENBA/g5BS80C5Y8zoyk9tOMe/MOkvfKztDjzDgjgVc=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "87 US Miami",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "23.108.51.15",
+            "port": 443,
+            "public-key": "makkxzTeghSw9LGaFifz0C251aBeDCKhMmtJ8p0E6Uw=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "88 US Miami",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "104.223.127.196",
+            "port": 443,
+            "public-key": "7LiZu9B4qzVwl3jKRVs7ivx/BHi/jnSS/GWSuxEClgk=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "89 US Miami",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "194.5.215.196",
+            "port": 443,
+            "public-key": "1S9LgDyVSo2X34ZG8ukQQ7vqL5RpmXszNe0SYNjiUws=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "90 IT Milan",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "84.17.59.67",
+            "port": 443,
+            "public-key": "QI+u918O4tyAtoV37B6HVdiQeZoEUi0dWXhSsC3LiWQ=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "91 IT Milan",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "89.40.182.4",
+            "port": 443,
+            "public-key": "PG6oqmH+m3JPVRBjfkbBlI/72noVZ8KrnSRq7GuGink=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "92 US None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "144.168.163.161",
+            "port": 443,
+            "public-key": "DxBtB3enAlS3OtJ9+jFtrTmuiGs36aV6HyyjKcit71o=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "93 CA Montreal",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "172.98.68.148",
+            "port": 443,
+            "public-key": "nfFRpFZ0ZXWVoz8C4gP5ti7V1snFT1gV8EcIxTWJtB4=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "94 RU Moscow",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "95.143.177.67",
+            "port": 443,
+            "public-key": "A557Tcs9ezMHjMO3QoCox2fgcc9/uR/nOjbw28AKqkg=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "95 KE Nairobi",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "45.138.86.228",
+            "port": 443,
+            "public-key": "S/qPJPWnfwfb1pWIcKN8FH71j5dFt9eH2KbEeU1+QlE=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "96 US Secaucus",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "162.222.195.68",
+            "port": 443,
+            "public-key": "cHmeYFIKgOrUDgfx6xOTjPUnnUtUapeLa2xA2XHvBFc=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "97 US New York",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "212.103.48.68",
+            "port": 443,
+            "public-key": "Tu8tlHPMbkXRANX3AF1Te+stynfOJS1mCtIOjiRToCg=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "98 US Buffalo",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "206.217.128.4",
+            "port": 443,
+            "public-key": "8lPLkuOqKEggDfnX6fNo9eO4h7ZE8hrEkSwFGJqoK0M=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "99 US New York",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "89.187.177.51",
+            "port": 443,
+            "public-key": "VB4VC+CyLyFtYO86OsTV4Z17X/sa1t3pPqbJejI/Enc=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "100 US Edison",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "173.208.45.34",
+            "port": 443,
+            "public-key": "B8Oyz2mKiUvv3iMiKt7/rhLccCB3KcAYnCj5+fO4hHM=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "101 CY Limassol",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "46.199.75.107",
+            "port": 443,
+            "public-key": "90fjr1sq0Hgv2l+DgMaaGQ009SDw7VxmzJwaYmclaFs=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "102 US Orlando",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "198.147.22.227",
+            "port": 443,
+            "public-key": "b5fIKEXhihCI7f4NOkQO/2BOd+bYHa0c05OylImgB0E=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "103 NO Oslo",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "37.120.203.68",
+            "port": 443,
+            "public-key": "y+Kvlfz0z8DF17hVvEezMml3SH3OaB2l5l09DPdQNCk=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "104 PA None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "138.186.142.204",
+            "port": 443,
+            "public-key": "3L8yhe+v7TzBeesOFxSdU2VUa8FG4PTuoiiUoV7DAGY=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "105 FR Paris",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "84.17.42.35",
+            "port": 443,
+            "public-key": "cmaT8JIehfRf5PWWDkcBRwLWDb3jrIkk/SDbw4JmUAc=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "106 FR Paris",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "45.89.174.36",
+            "port": 443,
+            "public-key": "3si2nD1DKbbkeZkdg3hLMfOYw1gdKbVFtTOj2NOA+nM=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "107 AU Perth",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "103.77.234.212",
+            "port": 443,
+            "public-key": "Jhhq6jvPxABM8OmzaM4/zJbcoRBR5OZalIHrZaFuXAU=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "108 AU Perth",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "45.121.208.161",
+            "port": 443,
+            "public-key": "dqRF96aFvKwZ/UZXC+VuIciE6e2Iy138Vx54D2iHug8=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "109 US None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "76.72.175.100",
+            "port": 443,
+            "public-key": "iZMzm2yjt8zU5xgsiw0TyRUbIXHsO1pZ6VrMvkRG3ng=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "110 US None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "23.172.112.228",
+            "port": 443,
+            "public-key": "oZSSjyLgPsssnrWYUZYiU5x1wF4wuuENQUoY5S4oeHc=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "111 KH Phnom Penh",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "195.80.149.244",
+            "port": 443,
+            "public-key": "V95mJcGcpBFRAy3rQQJc6pWe5VA/28YoWKTl53slzz4=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "112 US Scottsdale",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "23.83.130.167",
+            "port": 443,
+            "public-key": "ZXYlnCS0zJGhpsYDhCxs8pYXsB00yqxhagTBjRD002U=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "113 CZ Prague",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "185.156.174.12",
+            "port": 443,
+            "public-key": "a599bjD8WzXg94xH1DfGBxW8yJ64EXMZq18elEfAwyk=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "114 CZ Prague",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "185.246.210.3",
+            "port": 443,
+            "public-key": "dAaOzl6DBAuFWC85UJUY378WwEHUoNqbE5lJMDfNamo=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "115 US None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "107.187.124.3",
+            "port": 443,
+            "public-key": "TkdCh95ZjvjxoQGs85jAC9pV+TgLzdOYlZsUF4b/liU=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "116 EC Quito",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "179.49.5.124",
+            "port": 443,
+            "public-key": "nwpvJ7AtDjk77dpyL7qKkvwsWQL82Fqy3JEk/KR/iGw=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "117 IS None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "82.221.139.39",
+            "port": 443,
+            "public-key": "8ZGAQUv1E/9pfVmPwasDo4g69PlAHIzlUf5pAmCJ7hk=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "118 IS Reykjavik",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "185.165.170.3",
+            "port": 443,
+            "public-key": "ua7TUXkcSiiHeTyCok5b3PX9DkJ4l5yVvGlSmJ34WU8=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "119 LV Riga",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "217.199.103.55",
+            "port": 443,
+            "public-key": "hcn+JR0QAhhUVVRND5Djq35caGmBEGlcp4MX/xlm6HE=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "120 IT Rome",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "37.120.207.20",
+            "port": 443,
+            "public-key": "CfcxKJFjdKn/idQ/QadOCGHLpcLOLDXr0H+AtA1EqUg=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "121 RU St Petersburg",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "188.124.42.116",
+            "port": 443,
+            "public-key": "gLPWBcPANL0mgwEkImb6PUJmR2ncz7S9DKIDDYvgJkk=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "122 RU St Petersburg",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "94.242.50.185",
+            "port": 443,
+            "public-key": "Yom91OWyt0otz1S4hgQMhp1q1y8tpDvUWwVkNXpmpjc=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "123 US San Jose",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "172.255.125.161",
+            "port": 443,
+            "public-key": "6GllLFSyxxwlqV9Yd9xij83CYgfGvfQGgN6SNh9h0xM=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "124 US San Jose",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "66.115.176.4",
+            "port": 443,
+            "public-key": "DBXvFCQL1KxJkVfJGiFzAru/1ClQi54EV1GHgoyIsWY=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "125 US Santa Clara",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "167.88.60.244",
+            "port": 443,
+            "public-key": "/oz2frQv99JveBgmTXW22QXIEulQURK79BW+ugk8fCE=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "126 CL Santiago",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "66.203.113.137",
+            "port": 443,
+            "public-key": "md4drvl8I1VnIAIfUnvEQYd8QRUVk7NC3gLE2+Eu20M=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "129 BA Novi Travnik",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "185.99.3.25",
+            "port": 443,
+            "public-key": "6oMHpHHL3pq6Pdr2HoDRYuyjcyQGxfQaSRQR+HPyvgc=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "130 US Kent",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "104.129.56.68",
+            "port": 443,
+            "public-key": "89DUtbYYyXcAktaB2cnCVA/YiZQEddYHuOz2K0vBAn4=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "131 US Seattle",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "23.94.74.100",
+            "port": 443,
+            "public-key": "mRksyUF7wDK/8uBoPoEujp+yoUhjhq0N2LnNJFJnmiE=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "132 US Seattle",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "64.120.2.175",
+            "port": 443,
+            "public-key": "mPzcl2obsDyjjBl4tExF+gSle0jEhv9bHRZEi8D0PQA=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "133 KR Dongjak-gu",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "218.232.76.180",
+            "port": 443,
+            "public-key": "RVOTg3bu/bDnGE9YYpYv17KejYjGt7/38LeIQW4aLEU=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "134 KR Seongnam-si",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "141.98.213.252",
+            "port": 443,
+            "public-key": "rtk1/cMCEyJw9xgs6v0ef0rsk2bwi+sI/zgbo+gLkko=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "136 LT None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "185.64.104.114",
+            "port": 443,
+            "public-key": "KEVlEKE4qS5w7sJQ7DY3TgqwAgT/47vbZxazkC/F2EQ=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "137 SG Singapore",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "146.70.29.180",
+            "port": 443,
+            "public-key": "ePfazP+V1DkyyzK2VpSKS1JFiChU2TpO6jyYOmjnRAw=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "138 SG Singapore",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "156.146.56.112",
+            "port": 443,
+            "public-key": "sv9o+LudivUcZh3f92hEFFu5KGCT/2QISYy3OpPC0h0=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "139 SG Singapore",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "103.107.198.228",
+            "port": 443,
+            "public-key": "tJa6iPx6mpOktn5KoalMslWcpg6pRUdVx3bKDi3wtDg=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "140 MK None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "185.225.28.52",
+            "port": 443,
+            "public-key": "9J0kA4c4i7N/+6B+3j0zFkDTHocZNsw6eK6+sLZ1qCQ=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "141 BG Sofia",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "146.70.53.36",
+            "port": 443,
+            "public-key": "kDDue7viLOXcxayH/VWzI8EhqeeSHrwOSt3IF9rHIlI=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "142 US Lisbon",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "38.67.247.52",
+            "port": 443,
+            "public-key": "E2MkaH7nxlerMCZsZu/KTJOTb5Typp9A2DuOqzbdvTM=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "143 SE Stockholm",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "79.142.76.199",
+            "port": 443,
+            "public-key": "P5X43E/SgvnJtbrKnJwLFxqFoZGsCghW2SxlXvfdzm0=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "144 SE Stockholm",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "195.181.166.130",
+            "port": 443,
+            "public-key": "HENIT1CTAKjPrhG4s64jPJSzEjtEZPRARxA3amm49WU=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "145 SE Stockholm",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "146.70.16.244",
+            "port": 443,
+            "public-key": "PE9KAfm60yg/rr247eAsZb+gVJxrN4NeQLT6sIdYyDc=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "146 AU Sydney",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "103.1.213.212",
+            "port": 443,
+            "public-key": "jCi1I5HBTtwCblBbMzOFmOOFNG1GilYOZgst0kyq9gY=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "147 AU None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "103.77.232.76",
+            "port": 443,
+            "public-key": "eSxX+L8qX+1MdmwjtlZGIDbDivFdURBh5Rm1KfUpYzc=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "148 TW Taipei",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "185.189.163.176",
+            "port": 443,
+            "public-key": "dAAkV3G3YFurH3+3198clav9vlh4FxB1asqNc0tLeCk=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "149 EE Tallinn",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "196.196.216.132",
+            "port": 443,
+            "public-key": "FoZuoiJqIy/0h7Jv+7Jli4E49KFv0riLg1eVaI7j6X8=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "150 GE Tbilisi",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "195.54.178.39",
+            "port": 443,
+            "public-key": "Jntc7e8Zxk9vNvq2dbOOwyoXsB9nybUMF1LRdCZZgWk=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "151 IL None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "185.191.205.148",
+            "port": 443,
+            "public-key": "KQeAizSUze/+JGq9IuRGMxMT1ry+vYYvdFqXbVTGyV0=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "152 AL None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "31.171.152.180",
+            "port": 443,
+            "public-key": "/8WvGXPoWTiPmrQsmakiEk7wFhn0ab7FWqN5k13oszQ=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "153 JP Tokyo",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "146.70.31.116",
+            "port": 443,
+            "public-key": "X6LjCVZ41wLoSbWWZpFET+Ejw0VsGuvJ5utU/l3rKl4=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "154 JP Tokyo",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "138.199.22.163",
+            "port": 443,
+            "public-key": "8n68GM7n6dm6Hj3RIIh5q1q6Un52Cq82LYEXHRAtPg4=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "155 CA Toronto",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "149.57.28.162",
+            "port": 443,
+            "public-key": "U5s7Yy/2fCqlaFcI96dFKupqEVCn+BYF04LRLD1zOhg=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "156 CA Toronto",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "104.254.92.92",
+            "port": 443,
+            "public-key": "pKXBuReWe+HfrILovyFzIybA8AVAsFgfDUyo42tLT1g=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "157 CA Toronto",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "149.57.28.226",
+            "port": 443,
+            "public-key": "vwimooPysZvNdJULeFQVovYfqhsLG5gVdzgoTnfm+iE=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "158 CA Vancouver",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "162.221.207.96",
+            "port": 443,
+            "public-key": "hHmf2yS/Hjkh6ZJ4seoO5Vwv0LwNlYFTnUK3v9lGvEQ=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "159 CA None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "104.218.61.2",
+            "port": 443,
+            "public-key": "ig1yNm9ck4lesT3MShd4JN7ngvLLDMR+l7Euc88oLzQ=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "160 CA Vancouver",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "198.8.92.100",
+            "port": 443,
+            "public-key": "YxWQDjNmU41PJXtoobFek3Y6nhICSLgsqH+QKPO5AQ8=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "161 AT Vienna",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "89.187.168.67",
+            "port": 443,
+            "public-key": "KtJIKy9zsCXtKwFMQeGDEZVXtqw+X1+5z10Rh84/N0s=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "162 AT Vienna",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "146.70.81.148",
+            "port": 443,
+            "public-key": "TPJ0lv9z95UaBKA64lQYcpAsoYmmMxvX4cnMh3nHqgs=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "163 JP Tokyo",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "37.156.216.148",
+            "port": 443,
+            "public-key": "0CUpqMsVggxsjvdZewCsBFsw84goCitq0G9nytQhpDw=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "164 PL None",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "5.133.11.117",
+            "port": 443,
+            "public-key": "4RW2y35hBMICisW6aAEnR4ksT7rjOEmFx2+7pjqKuiA=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "165 PL Warsaw",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "185.244.214.36",
+            "port": 443,
+            "public-key": "aZkVfQ47eZjQXlFXaXR/joai25TTXOH0jk8JU4S+718=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        },
+        {
+            "name": "166 PL Warsaw",
+            "type": "wireguard",
+            "ip": "100.80.234.177",
+            "private-key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
+            "server": "84.17.55.99",
+            "port": 443,
+            "public-key": "MYoOwWssF5fWZ+bOQINzfitdjwyqiHcJhr607wSAzEY=",
+            "allowed-ips": [
+                "0.0.0.0/0",
+                "::/0"
+            ],
+            "pre-shared-key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
+            "mtu": 1280,
+            "udp": true,
+            "amnezia-wg-option": {
+                "jc": "5",
+                "jmin": "50",
+                "jmax": "100"
+            }
+        }
+    ],
+    "proxy-groups": [
+        {
+            "name": "✅ Selector",
+            "type": "url-test",
+            "url": "http://cp.cloudflare.com",
+            "interval": 300,
+            "tolerance": 150,
+            "lazy": true,
+            "proxies": [
+                "1 AU Adelaide",
+                "2 AU Adelaide",
+                "3 FR None",
+                "4 NL Amsterdam",
+                "5 NL Amsterdam",
+                "6 NL Amsterdam",
+                "7 IL None",
+                "8 GR Athens",
+                "11 US Atlanta",
+                "12 US Marietta",
+                "13 NZ Auckland",
+                "14 HK None",
+                "15 AZ Baku",
+                "16 TH None",
+                "18 ES Barcelona",
+                "19 RS Belgrade",
+                "20 US Bend",
+                "23 US Boston",
+                "24 SK Bratislava",
+                "25 AU Brisbane",
+                "26 AU Brisbane",
+                "27 BE Brussels",
+                "28 RO Bucharest",
+                "29 HU Budapest",
+                "30 AR Avellaneda",
+                "31 US Buffalo",
+                "32 TR None",
+                "33 AU Canberra",
+                "34 US Charlotte",
+                "35 US Chicago",
+                "36 US Elk Grove Village",
+                "37 US Lombard",
+                "39 US Cleveland",
+                "40 DK Copenhagen",
+                "41 US Dallas",
+                "42 US Dallas",
+                "43 US Dallas",
+                "44 US Denver",
+                "45 US Denver",
+                "46 US None",
+                "47 AE Dubai",
+                "48 IE Dublin",
+                "49 IE None",
+                "50 GB Edinburgh",
+                "51 DE Frankfurt am Main",
+                "52 GB None",
+                "54 CA Halifax",
+                "55 VN None",
+                "56 FI Helsinki",
+                "57 FI Helsinki",
+                "58 HK Hong Kong",
+                "59 HK None",
+                "60 TR None",
+                "61 TR None",
+                "62 ID None",
+                "63 ID Palembang",
+                "64 ZA None",
+                "65 ZA None",
+                "66 ZA None",
+                "68 MY Cyberjaya",
+                "69 UA Kyiv",
+                "70 US Las Vegas",
+                "71 PE Lima",
+                "72 PT None",
+                "73 GB Canary Wharf",
+                "74 GB London",
+                "75 US Los Angeles",
+                "76 US Los Angeles",
+                "77 US Los Angeles",
+                "78 US Los Angeles",
+                "79 US Los Angeles",
+                "80 LU Luxembourg",
+                "81 ES Madrid",
+                "82 GB None",
+                "83 PH Manila",
+                "84 AU None",
+                "85 AU Melbourne",
+                "86 MX None",
+                "87 US Miami",
+                "88 US Miami",
+                "89 US Miami",
+                "90 IT Milan",
+                "91 IT Milan",
+                "92 US None",
+                "93 CA Montreal",
+                "94 RU Moscow",
+                "95 KE Nairobi",
+                "96 US Secaucus",
+                "97 US New York",
+                "98 US Buffalo",
+                "99 US New York",
+                "100 US Edison",
+                "101 CY Limassol",
+                "102 US Orlando",
+                "103 NO Oslo",
+                "104 PA None",
+                "105 FR Paris",
+                "106 FR Paris",
+                "107 AU Perth",
+                "108 AU Perth",
+                "109 US None",
+                "110 US None",
+                "111 KH Phnom Penh",
+                "112 US Scottsdale",
+                "113 CZ Prague",
+                "114 CZ Prague",
+                "115 US None",
+                "116 EC Quito",
+                "117 IS None",
+                "118 IS Reykjavik",
+                "119 LV Riga",
+                "120 IT Rome",
+                "121 RU St Petersburg",
+                "122 RU St Petersburg",
+                "123 US San Jose",
+                "124 US San Jose",
+                "125 US Santa Clara",
+                "126 CL Santiago",
+                "129 BA Novi Travnik",
+                "130 US Kent",
+                "131 US Seattle",
+                "132 US Seattle",
+                "133 KR Dongjak-gu",
+                "134 KR Seongnam-si",
+                "136 LT None",
+                "137 SG Singapore",
+                "138 SG Singapore",
+                "139 SG Singapore",
+                "140 MK None",
+                "141 BG Sofia",
+                "142 US Lisbon",
+                "143 SE Stockholm",
+                "144 SE Stockholm",
+                "145 SE Stockholm",
+                "146 AU Sydney",
+                "147 AU None",
+                "148 TW Taipei",
+                "149 EE Tallinn",
+                "150 GE Tbilisi",
+                "151 IL None",
+                "152 AL None",
+                "153 JP Tokyo",
+                "154 JP Tokyo",
+                "155 CA Toronto",
+                "156 CA Toronto",
+                "157 CA Toronto",
+                "158 CA Vancouver",
+                "159 CA None",
+                "160 CA Vancouver",
+                "161 AT Vienna",
+                "162 AT Vienna",
+                "163 JP Tokyo",
+                "164 PL None",
+                "165 PL Warsaw",
+                "166 PL Warsaw"
+            ]
+        }
+    ],
+    "rule-providers": {
+        "malware": {
+            "type": "http",
+            "format": "text",
+            "behavior": "domain",
+            "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-clash-rules/release/malware.txt",
+            "path": "./ruleset/malware.txt",
+            "interval": 86400
+        },
+        "phishing": {
+            "type": "http",
+            "format": "text",
+            "behavior": "domain",
+            "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-clash-rules/release/phishing.txt",
+            "path": "./ruleset/phishing.txt",
+            "interval": 86400
+        },
+        "cryptominers": {
+            "type": "http",
+            "format": "text",
+            "behavior": "domain",
+            "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-clash-rules/release/cryptominers.txt",
+            "path": "./ruleset/cryptominers.txt",
+            "interval": 86400
+        }
+    },
+    "rules": [
+        "RULE-SET,malware,REJECT",
+        "RULE-SET,phishing,REJECT",
+        "RULE-SET,cryptominers,REJECT",
+        "MATCH,\u2705 Selector"
+    ],
+    "ntp": {
+        "enable": true,
+        "server": "time.apple.com",
+        "port": 123,
+        "interval": 30
+    }
+}

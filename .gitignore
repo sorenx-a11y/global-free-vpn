@@ -1,4 +1,4 @@
-# Xcode
+﻿# Xcode
 DerivedData/
 build/
 *.xcuserstate
@@ -18,6 +18,4 @@ xtool/xtool/
 # Signing
 *.mobileprovision
 
-# local research data
-_sources/
 

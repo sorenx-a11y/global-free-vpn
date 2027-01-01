@@ -1,0 +1,337 @@
+﻿[
+    {
+        "idx":  0,
+        "name":  "🇦🇷 Argentina-am.conf",
+        "size":  296
+    },
+    {
+        "idx":  1,
+        "name":  "🇦🇹 Austria-am.conf",
+        "size":  294
+    },
+    {
+        "idx":  2,
+        "name":  "🇦🇺 Australia 1-am.conf",
+        "size":  294
+    },
+    {
+        "idx":  3,
+        "name":  "🇦🇺 Australia 2-am.conf",
+        "size":  296
+    },
+    {
+        "idx":  4,
+        "name":  "🇦🇺 Australia 3-am.conf",
+        "size":  294
+    },
+    {
+        "idx":  5,
+        "name":  "🇦🇺 Australia 4-am.conf",
+        "size":  295
+    },
+    {
+        "idx":  6,
+        "name":  "🇦🇺 Australia 5-am.conf",
+        "size":  296
+    },
+    {
+        "idx":  7,
+        "name":  "🇦🇺 Australia 6-am.conf",
+        "size":  295
+    },
+    {
+        "idx":  8,
+        "name":  "🇦🇺 Australia 7-am.conf",
+        "size":  294
+    },
+    {
+        "idx":  9,
+        "name":  "🇦🇺 Australia 8-am.conf",
+        "size":  294
+    },
+    {
+        "idx":  10,
+        "name":  "🇧🇦 Bosnia and Herzegovina-am.conf",
+        "size":  292
+    },
+    {
+        "idx":  11,
+        "name":  "🇨🇦 Canada 1-am.conf",
+        "size":  294
+    },
+    {
+        "idx":  12,
+        "name":  "🇨🇦 Canada 2-am.conf",
+        "size":  294
+    },
+    {
+        "idx":  13,
+        "name":  "🇨🇦 Canada 3-am.conf",
+        "size":  293
+    },
+    {
+        "idx":  14,
+        "name":  "🇨🇭 Switzerland 1-am.conf",
+        "size":  296
+    },
+    {
+        "idx":  15,
+        "name":  "🇨🇭 Switzerland 2-am.conf",
+        "size":  294
+    },
+    {
+        "idx":  16,
+        "name":  "🇨🇾 Cyprus-am.conf",
+        "size":  294
+    },
+    {
+        "idx":  17,
+        "name":  "🇨🇿 Czechia-am.conf",
+        "size":  294
+    },
+    {
+        "idx":  18,
+        "name":  "🇩🇪 Germany-am.conf",
+        "size":  296
+    },
+    {
+        "idx":  19,
+        "name":  "🇫🇷 France 1-am.conf",
+        "size":  295
+    },
+    {
+        "idx":  20,
+        "name":  "🇫🇷 France 2-am.conf",
+        "size":  292
+    },
+    {
+        "idx":  21,
+        "name":  "🇫🇷 France 3-am.conf",
+        "size":  293
+    },
+    {
+        "idx":  22,
+        "name":  "🇬🇧 UK 1-am.conf",
+        "size":  295
+    },
+    {
+        "idx":  23,
+        "name":  "🇬🇧 UK 2-am.conf",
+        "size":  295
+    },
+    {
+        "idx":  24,
+        "name":  "🇬🇧 UK 3-am.conf",
+        "size":  294
+    },
+    {
+        "idx":  25,
+        "name":  "🇭🇰 Hong Kong-am.conf",
+        "size":  293
+    },
+    {
+        "idx":  26,
+        "name":  "🇮🇩 Indonesia 1-am.conf",
+        "size":  295
+    },
+    {
+        "idx":  27,
+        "name":  "🇮🇩 Indonesia 2-am.conf",
+        "size":  296
+    },
+    {
+        "idx":  28,
+        "name":  "🇮🇪 Ireland-am.conf",
+        "size":  293
+    },
+    {
+        "idx":  29,
+        "name":  "🇮🇸 Iceland-am.conf",
+        "size":  294
+    },
+    {
+        "idx":  30,
+        "name":  "🇮🇹 Italy-am.conf",
+        "size":  292
+    },
+    {
+        "idx":  31,
+        "name":  "🇯🇵 Japan 1-am.conf",
+        "size":  295
+    },
+    {
+        "idx":  32,
+        "name":  "🇯🇵 Japan 2-am.conf",
+        "size":  295
+    },
+    {
+        "idx":  33,
+        "name":  "🇰🇪 Kenya-am.conf",
+        "size":  294
+    },
+    {
+        "idx":  34,
+        "name":  "🇱🇺 Luxembourg-am.conf",
+        "size":  296
+    },
+    {
+        "idx":  35,
+        "name":  "🇲🇰 North Macedonia-am.conf",
+        "size":  294
+    },
+    {
+        "idx":  36,
+        "name":  "🇳🇱 Netherlands 1-am.conf",
+        "size":  293
+    },
+    {
+        "idx":  37,
+        "name":  "🇳🇱 Netherlands 2-am.conf",
+        "size":  291
+    },
+    {
+        "idx":  38,
+        "name":  "🇳🇴 Norway-am.conf",
+        "size":  294
+    },
+    {
+        "idx":  39,
+        "name":  "🇳🇿 New Zealand-am.conf",
+        "size":  295
+    },
+    {
+        "idx":  40,
+        "name":  "🇵🇦 Panama-am.conf",
+        "size":  296
+    },
+    {
+        "idx":  41,
+        "name":  "🇵🇱 Poland-am.conf",
+        "size":  292
+    },
+    {
+        "idx":  42,
+        "name":  "🇷🇺 Russia 1-am.conf",
+        "size":  294
+    },
+    {
+        "idx":  43,
+        "name":  "🇷🇺 Russia 2-am.conf",
+        "size":  295
+    },
+    {
+        "idx":  44,
+        "name":  "🇷🇺 Russia 3-am.conf",
+        "size":  294
+    },
+    {
+        "idx":  45,
+        "name":  "🇸🇪 Sweden 1-am.conf",
+        "size":  294
+    },
+    {
+        "idx":  46,
+        "name":  "🇸🇪 Sweden 2-am.conf",
+        "size":  296
+    },
+    {
+        "idx":  47,
+        "name":  "🇹🇼 Taiwan-am.conf",
+        "size":  296
+    },
+    {
+        "idx":  48,
+        "name":  "🇺🇦 Ukraine-am.conf",
+        "size":  292
+    },
+    {
+        "idx":  49,
+        "name":  "🇺🇸 USA 01-am.conf",
+        "size":  296
+    },
+    {
+        "idx":  50,
+        "name":  "🇺🇸 USA 02-am.conf",
+        "size":  296
+    },
+    {
+        "idx":  51,
+        "name":  "🇺🇸 USA 03-am.conf",
+        "size":  293
+    },
+    {
+        "idx":  52,
+        "name":  "🇺🇸 USA 04-am.conf",
+        "size":  295
+    },
+    {
+        "idx":  53,
+        "name":  "🇺🇸 USA 05-am.conf",
+        "size":  293
+    },
+    {
+        "idx":  54,
+        "name":  "🇺🇸 USA 06-am.conf",
+        "size":  296
+    },
+    {
+        "idx":  55,
+        "name":  "🇺🇸 USA 07-am.conf",
+        "size":  296
+    },
+    {
+        "idx":  56,
+        "name":  "🇺🇸 USA 08-am.conf",
+        "size":  294
+    },
+    {
+        "idx":  57,
+        "name":  "🇺🇸 USA 09-am.conf",
+        "size":  294
+    },
+    {
+        "idx":  58,
+        "name":  "🇺🇸 USA 10-am.conf",
+        "size":  294
+    },
+    {
+        "idx":  59,
+        "name":  "🇺🇸 USA 11-am.conf",
+        "size":  295
+    },
+    {
+        "idx":  60,
+        "name":  "🇺🇸 USA 12-am.conf",
+        "size":  296
+    },
+    {
+        "idx":  61,
+        "name":  "🇺🇸 USA 13-am.conf",
+        "size":  294
+    },
+    {
+        "idx":  62,
+        "name":  "🇺🇸 USA 14-am.conf",
+        "size":  293
+    },
+    {
+        "idx":  63,
+        "name":  "🇺🇸 USA 15-am.conf",
+        "size":  293
+    },
+    {
+        "idx":  64,
+        "name":  "🇻🇳 Vietnam-am.conf",
+        "size":  293
+    },
+    {
+        "idx":  65,
+        "name":  "🇿🇦 South Africa 1-am.conf",
+        "size":  296
+    },
+    {
+        "idx":  66,
+        "name":  "🇿🇦 South Africa 2-am.conf",
+        "size":  294
+    }
+]

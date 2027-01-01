@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pvpn"
+version = "1.0.5"
+description = "Connect to Proton VPN free-tier servers from the command line. Guest mode needs no account and no Proton app."
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT"
+dependencies = [
+  "windows-curses; sys_platform == 'win32'",
+]
+
+[project.scripts]
+pvpn = "pvpn.cli:main"
+
+[tool.setuptools]
+packages = ["pvpn"]
