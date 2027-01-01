@@ -17,7 +17,7 @@ while size>60:
     bb=d.textbbox((0,0),"Free",font=font)
     if bb[2]-bb[0] <= 560: break
     size-=10
-d.text((S//2,S//2+10),"Free",font=font,fill=(255,255,255,255),anchor="mm")
+d.text((S//2,S//2+10),"Free",font=font,fill=(8,8,8,255),anchor="mm")
 img.convert("RGB").save(r"C:\Users\tzx\Documents\deepseek-harness\default-workspace\glassvpn\xtool\AppIcon.png")
 img.convert("RGB").save(r"C:\Users\tzx\Documents\deepseek-harness\default-workspace\glassvpn\codemagic\Assets.xcassets\AppIcon.appiconset\AppIcon.png")
-print("saved no-stroke icon")
+print("saved black-text icon")
