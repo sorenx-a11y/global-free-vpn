@@ -12,7 +12,7 @@ workflows:
       - name: Generate Xcode project
         script: |
           cd codemagic
-          xcodegen generate --spec xcodegen.yml
+          xcodegen generate
       - name: Build unsigned IPA
         script: |
           cd codemagic
