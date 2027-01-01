@@ -10,9 +10,13 @@ g=760
 emoji=emoji.resize((g,g),Image.LANCZOS)
 img.alpha_composite(emoji,((S-g)//2,(S-g)//2))
 d=ImageDraw.Draw(img)
-font=ImageFont.truetype(r"C:\Windows\Fonts\arialbd.ttf",310)
-tracking=22
-word="Free"
+word="FREE"; tracking=20; font=None
+for size in range(310,150,-5):
+    f=ImageFont.truetype(r"C:\Windows\Fonts\arialbd.ttf",size)
+    adv=[d.textlength(ch,font=f) for ch in word]
+    total=sum(adv)+tracking*(len(word)-1)
+    if total<=710:
+        font=f; break
 adv=[d.textlength(ch,font=font) for ch in word]
 total=sum(adv)+tracking*(len(word)-1)
 bbox=d.textbbox((0,0),word,font=font,anchor="ls",stroke_width=20)
@@ -24,4 +28,4 @@ for ch,w in zip(word,adv):
     x+=w+tracking
 img.convert("RGB").save(r"C:\Users\tzx\Documents\deepseek-harness\default-workspace\glassvpn\xtool\AppIcon.png")
 img.convert("RGB").save(r"C:\Users\tzx\Documents\deepseek-harness\default-workspace\glassvpn\codemagic\Assets.xcassets\AppIcon.appiconset\AppIcon.png")
-print("saved tracking",tracking,"total",total)
+print("saved",size,"total",total)
