@@ -10,14 +10,18 @@ g=760
 emoji=emoji.resize((g,g),Image.LANCZOS)
 img.alpha_composite(emoji,((S-g)//2,(S-g)//2))
 d=ImageDraw.Draw(img)
-fp=r"C:\Windows\Fonts\arialbd.ttf"
-size=360
-while size>60:
-    font=ImageFont.truetype(fp,size)
-    bb=d.textbbox((0,0),"Free",font=font,stroke_width=20)
-    if bb[2]-bb[0] <= 700: break
-    size-=10
-d.text((S//2,S//2+10),"Free",font=font,fill=(8,8,8,255),anchor="mm",stroke_width=20,stroke_fill=(255,255,255,255))
+font=ImageFont.truetype(r"C:\Windows\Fonts\arialbd.ttf",310)
+tracking=22
+word="Free"
+adv=[d.textlength(ch,font=font) for ch in word]
+total=sum(adv)+tracking*(len(word)-1)
+bbox=d.textbbox((0,0),word,font=font,anchor="ls",stroke_width=20)
+y0=S//2+10
+baseline=y0-(bbox[1]+bbox[3])/2
+x=(S-total)/2
+for ch,w in zip(word,adv):
+    d.text((x,baseline),ch,font=font,fill=(8,8,8,255),anchor="ls",stroke_width=20,stroke_fill=(255,255,255,255))
+    x+=w+tracking
 img.convert("RGB").save(r"C:\Users\tzx\Documents\deepseek-harness\default-workspace\glassvpn\xtool\AppIcon.png")
 img.convert("RGB").save(r"C:\Users\tzx\Documents\deepseek-harness\default-workspace\glassvpn\codemagic\Assets.xcassets\AppIcon.appiconset\AppIcon.png")
-print("saved bigger text", size)
+print("saved tracking",tracking,"total",total)
