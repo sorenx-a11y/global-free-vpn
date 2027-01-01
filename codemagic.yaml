@@ -32,15 +32,17 @@ workflows:
       - name: Build IPA
         script: |
           cd codemagic
-          if [ -n "${APPLE_TEAM_ID:-}" ]; then
-            xcodebuild -project GlassVPN.xcodeproj -scheme GlassVPN -configuration Release \
-              -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
-              DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Automatic -allowProvisioningUpdates build
+          if ls "$HOME/Library/MobileDevice/Provisioning Profiles"/*.mobileprovision >/dev/null 2>&1; then
+            xcode-project use-profiles --project GlassVPN.xcodeproj || true
+            SIGN_ARGS="CODE_SIGN_STYLE=Manual ${APPLE_TEAM_ID:+DEVELOPMENT_TEAM=$APPLE_TEAM_ID}"
+          elif [ -n "${APPLE_TEAM_ID:-}" ]; then
+            SIGN_ARGS="DEVELOPMENT_TEAM=$APPLE_TEAM_ID CODE_SIGN_STYLE=Automatic -allowProvisioningUpdates"
           else
-            xcodebuild -project GlassVPN.xcodeproj -scheme GlassVPN -configuration Release \
-              -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
-              CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" build
+            SIGN_ARGS="CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= DEVELOPMENT_TEAM="
           fi
+          xcodebuild -project GlassVPN.xcodeproj -scheme GlassVPN -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            $SIGN_ARGS build
           APP_PATH="build/Build/Products/Release-iphoneos/GlassVPN.app"
           rm -rf ../Payload
           mkdir -p ../Payload
