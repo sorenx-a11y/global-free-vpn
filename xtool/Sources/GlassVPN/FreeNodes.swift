@@ -100,5 +100,14 @@ enum FreeNodes {
         ServerRegion(id: "free_mk_1", name: "北马其顿 1", flag: "🇲🇰", host: "185.225.28.52", port: 443,
                      staticPrivateKey: "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=", staticPublicKey: "9J0kA4c4i7N/+6B+3j0zFkDTHocZNsw6eK6+sLZ1qCQ=", staticPresharedKey: "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
                      staticAddress: "100.80.234.177/32", staticMTU: 1280, speedText: "0.47 MB/s"),
+        ServerRegion(id: "free_cn_1", name: "中国 WARP 1", flag: "🇨🇳", host: "188.114.96.106", port: 903,
+                     staticPrivateKey: "UNKNcAuLeGe1TEdE3L0Tg70qOxKqznDWtixkg11cvVM=", staticPublicKey: "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=", staticPresharedKey: nil,
+                     staticAddress: "172.16.0.2/32", staticMTU: 1280, speedText: "1.47 MB/s"),
+        ServerRegion(id: "free_cn_2", name: "中国 WARP 2", flag: "🇨🇳", host: "162.159.195.11", port: 908,
+                     staticPrivateKey: "SIZB+XrBfER4DB6YpbyCj77kHbCRMnI2iBnd7YANdVk=", staticPublicKey: "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=", staticPresharedKey: nil,
+                     staticAddress: "172.16.0.2/32", staticMTU: 1280, speedText: "1.45 MB/s"),
+        ServerRegion(id: "free_cn_3", name: "中国 WARP 3", flag: "🇨🇳", host: "8.6.112.155", port: 5279,
+                     staticPrivateKey: "oA+Fwa+2IkaxlSZGsZOLOfLE/PuKkUqngx6xfSKsAU4=", staticPublicKey: "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=", staticPresharedKey: nil,
+                     staticAddress: "172.16.0.2/32", staticMTU: 1280, speedText: "1.44 MB/s"),
     ]
 }
