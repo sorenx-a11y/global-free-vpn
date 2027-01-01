@@ -1,0 +1,30 @@
+workflows:
+  ios-unsigned-build:
+    name: GlassVPN iOS unsigned build
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: latest
+    scripts:
+      - name: Install XcodeGen
+        script: |
+          command -v xcodegen >/dev/null 2>&1 || brew install xcodegen
+      - name: Generate Xcode project
+        script: |
+          cd codemagic
+          xcodegen generate
+      - name: Build unsigned IPA
+        script: |
+          cd codemagic
+          xcodebuild -project GlassVPN.xcodeproj -scheme GlassVPN -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" build
+          APP_PATH="build/Build/Products/Release-iphoneos/GlassVPN.app"
+          rm -rf ../Payload
+          mkdir -p ../Payload
+          cp -R "$APP_PATH" ../Payload/
+          cd ..
+          rm -f GlassVPN-unsigned.ipa
+          zip -rq GlassVPN-unsigned.ipa Payload
+    artifacts:
+      - GlassVPN-unsigned.ipa
