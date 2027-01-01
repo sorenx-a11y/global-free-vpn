@@ -13,6 +13,31 @@ WireGuard 客户端，iOS 26 / SwiftUI，**液态玻璃 UI + 纯黑白配色**�
 - 真正的系统 VPN 需要 macOS + Xcode 构建 `Tunnel/PacketTunnelProvider.swift` 扩展，
   接入 WireGuardKit，并使用带 Network Extension 权限的证书签名。
 
+## 免费节点（已测速）
+
+在 11 个地区加入了 25 个通过实测的免费 WireGuard 节点（每个地区 1–3 个）：
+
+| 地区 | 数量 | 实测最快 |
+| --- | --- | --- |
+| 澳大利亚 | 3 | 1.65 MB/s |
+| 美国 | 3 | 1.37 MB/s |
+| 南非 | 3 | 0.27 MB/s |
+| 新加坡 | 3 | 0.42 MB/s |
+| 瑞士 | 2 | 0.89 MB/s |
+| 塞浦路斯 | 2 | 1.00 MB/s |
+| 英国 | 2 | 1.00 MB/s |
+| 中国香港 | 2 | 2.17 MB/s |
+| 卢森堡 | 2 | 0.47 MB/s |
+| 新西兰 | 2 | 0.70 MB/s |
+| 北马其顿 | 1 | 0.47 MB/s |
+
+测速方式：WSL2 Ubuntu 内核 WireGuard 真实建隧道 → 握手成功 → 出口地区校验 → 下载测速
+（Cloudflare 3MB，返回 403 的出口回退 OVH 1MB）。免费节点来自公开列表
+`BIKPOB/-`、`behnam7596/Sub` 等；实测可用节点为 Windscribe 公开配置，包含 `PresharedKey`。
+
+选择免费节点后，连接直接使用内嵌的完整 WireGuard 配置，不再请求运营商 API；
+原有德国 / 香港加速渠道保留在「原加速渠道」分组。免费节点可能随时失效，可在设置页导入自己的 `.conf`。
+
 ## 构建（Windows + WSL xtool）
 
 ```bash
@@ -42,7 +67,7 @@ wsl -d vphone-make -- bash /mnt/c/.../glassvpn/tools/build_with_xtool.sh -c rele
 │   ├── Package.swift
 │   ├── Info.plist
 │   ├── AppIcon.png
-│   └── Sources/GlassVPN/   # UI、状态机、ConfigService 协议实现
+│   └── Sources/GlassVPN/   # UI、状态机、ConfigService 协议实现、FreeNodes.swift 免费节点
 ├── App/ Shared/ Tunnel/    # XcodeGen 工程蓝图（真 VPN 路线）
 └── project.yml
 ```

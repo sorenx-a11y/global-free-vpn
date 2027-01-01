@@ -38,7 +38,7 @@ struct SettingsView: View {
         VStack(alignment: .leading, spacing: 14) {
             sectionTitle("服务器")
 
-            ForEach(vpn.regions) { region in
+            ForEach(vpn.regions.filter { !$0.isFreeNode }) { region in
                 VStack(alignment: .leading, spacing: 6) {
                     Text(region.displayName)
                         .font(.footnote.weight(.semibold))

@@ -17,3 +17,7 @@ xtool/xtool/
 
 # Signing
 *.mobileprovision
+
+# local research data
+_sources/
+

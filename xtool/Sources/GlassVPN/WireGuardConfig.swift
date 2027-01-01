@@ -10,6 +10,7 @@ struct WireGuardConfig: Equatable {
     var endpoint: String
     var allowedIPs: [String]
     var persistentKeepalive: Int = 25
+    var presharedKey: String? = nil
 
     /// 生成标准 WireGuard `.conf` 文本。
     var confText: String {
@@ -21,6 +22,9 @@ struct WireGuardConfig: Equatable {
         lines.append("MTU = \(mtu)")
         lines.append("")
         lines.append("[Peer]")
+        if let presharedKey, !presharedKey.isEmpty {
+            lines.append("PresharedKey = \(presharedKey)")
+        }
         lines.append("PublicKey = \(publicKey)")
         lines.append("Endpoint = \(endpoint)")
         lines.append("AllowedIPs = \(allowedIPs.joined(separator: ", "))")
@@ -48,6 +52,7 @@ extension WireGuardConfig {
         self.address = address
         self.publicKey = publicKey
         self.endpoint = endpoint
+        self.presharedKey = json["preshared_key"] as? String
 
         if let dns = json["dns"] as? String {
             self.dns = dns.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }
@@ -102,6 +107,7 @@ extension WireGuardConfig {
         self.mtu = Int(iface["MTU"] ?? "1420") ?? 1420
         self.allowedIPs = (peer["AllowedIPs"] ?? "0.0.0.0/0, ::/0").split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }
         self.persistentKeepalive = Int(peer["PersistentKeepalive"] ?? "25") ?? 25
+        self.presharedKey = peer["PresharedKey"] ?? peer["PreSharedKey"]
     }
 }
 

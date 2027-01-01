@@ -32,7 +32,7 @@ final class VPNController: ObservableObject {
         regions = [
             ServerRegion(id: "de", name: "德国", flag: "🇩🇪", host: defaults.string(forKey: "host_de") ?? "178.18.158.221"),
             ServerRegion(id: "hk", name: "香港", flag: "🇭🇰", host: defaults.string(forKey: "host_hk") ?? "5.181.4.160"),
-        ]
+        ] + FreeNodes.all
     }
 
     // MARK: - 连接 / 断开
@@ -66,7 +66,9 @@ final class VPNController: ObservableObject {
     private func performConnect() async {
         do {
             let config: WireGuardConfig
-            if hasManualConfig {
+            if let staticConfig = selectedRegion.staticConfig {
+                config = staticConfig
+            } else if hasManualConfig {
                 config = try WireGuardConfig(conf: manualConfigText)
             } else {
                 config = try await ConfigService().fetchConfig(server: selectedRegion.host)
